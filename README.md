@@ -161,6 +161,40 @@ src/
 
 ---
 
+### Phase 7 — Policy Impact Modeling (Weeks 15–18)
+
+**Goal:** Model the effect of specific government policy actions on economic and political outcomes.
+
+**The question:** Given country X in structural state S, if policy P is enacted, what's the expected outcome on dimension D (GDP, stability, inequality, currency)?
+
+**Data sources:**
+
+| Source | What |
+|--------|------|
+| [CPDS](https://cpds-data.org) | Government partisanship, welfare spending, labor policy (OECD) |
+| [Global Trade Alert](https://globaltradealert.org) | Real-time protectionist/liberalizing trade actions |
+| [IMF Conditionality DB](https://imf.org) | Policies required for IMF loans + post-program outcomes |
+| [OECD Tax/Trade DBs](https://oecd.org) | Tariff changes, tax policy over time |
+| [World Bank SWIID](https://fsolt.org/swiid) | Inequality pre/post policy changes |
+
+**Approach:**
+- Encode policy events as discrete interventions: (country, year, policy type, magnitude)
+- Use **difference-in-differences** and **synthetic control** methods to estimate causal effects
+- IMF program conditions as natural experiments (exogenous policy shocks)
+- Regime type and structural state as moderators — same policy, different outcomes in different contexts
+
+**Tasks:**
+- [ ] Build policy event dataset from CPDS + Global Trade Alert + IMF conditionality
+- [ ] Implement synthetic control estimator for policy evaluation
+- [ ] Train heterogeneous treatment effect model: outcome = f(policy, structural_state)
+- [ ] Answer concrete questions:
+  - Does austerity (spending cuts vs tax hikes) differ in instability impact?
+  - Do trade tariffs stabilize or destabilize EM currencies?
+  - Does central bank independence reduce inflation across regime types?
+- [ ] Integrate with simulation engine (Phase 5): allow users to inject policy interventions into forward scenarios
+
+---
+
 ### Phase 6 — Validation & Iteration (Ongoing)
 
 - [ ] Live Polymarket tracking: submit predictions before markets resolve, score retrospectively
@@ -181,6 +215,9 @@ src/
 | [Metaculus](https://metaculus.com) | Forecaster aggregates | API |
 | [ILO](https://ilostat.ilo.org) | Labor statistics, employment by sector | Free API |
 | [BIS](https://bis.org/statistics) | Exchange rates, credit, banking | Free download |
+| [CPDS](https://cpds-data.org) | Government partisanship, welfare, labor policy | Free download |
+| [Global Trade Alert](https://globaltradealert.org) | Trade policy actions in near real-time | Free download |
+| [IMF Conditionality DB](https://imf.org) | Policy conditions for IMF loans + outcomes | Free download |
 
 ---
 
