@@ -167,6 +167,22 @@ src/
 
 **The question:** Given country X in structural state S, if policy P is enacted, what's the expected outcome on dimension D (GDP, stability, inequality, currency)?
 
+**What research already tells us:**
+
+| Policy | Key finding | Source |
+|--------|-------------|--------|
+| Austerity | Spending cuts more contractionary than tax hikes; multiplier varies with economic slack | Blanchard & Leigh (IMF 2013) |
+| Central bank independence | Reduces inflation, effect weaker in low-income countries | Cukierman; Alesina & Summers |
+| Capital controls | Reduce currency volatility short-term, limited long-run effect | Ostry et al. (IMF) |
+| Trade liberalization | Mixed growth effects; distributional impact large and often ignored | Rodrik; Autor et al. |
+| Minimum wage | Small employment effects in rich countries, larger in developing | Card & Krueger; Dube |
+| IMF structural adjustment | Reduces deficits but raises inequality and instability risk | Vreeland (2003) |
+| Electoral systems | PR → more redistribution, more coalition fragility vs. majoritarian | Persson & Tabellini |
+
+**Key theoretical framework:** Dani Rodrik's *One Economics, Many Recipes* — the same policy produces different outcomes depending on institutions, state capacity, and regime type. This is the theoretical backbone of Phase 7: structural state as moderator.
+
+**Underexplored angle this project can address:** Most research treats policies in isolation. Very little models **sequencing and combinations** (e.g. austerity + capital controls + election year simultaneously). That interaction space is largely unmapped.
+
 **Data sources:**
 
 | Source | What |
@@ -176,6 +192,13 @@ src/
 | [IMF Conditionality DB](https://imf.org) | Policies required for IMF loans + post-program outcomes |
 | [OECD Tax/Trade DBs](https://oecd.org) | Tariff changes, tax policy over time |
 | [World Bank SWIID](https://fsolt.org/swiid) | Inequality pre/post policy changes |
+| [GDELT](https://gdeltproject.org) | Government actions from news in near real-time (protests suppressed, sanctions, military deployments) |
+| [REIGN](https://oefdatascience.github.io/REIGN.github.io) | Leader characteristics, election timing, irregular exits (coups, resignations) |
+| [NELDA](https://nelda.co) | Election irregularities: fraud, violence, opposition bans |
+| [Global Sanctions DB](https://globalsanctionsdatabase.com) | Sanctions imposed/lifted by country/year |
+| [UCDP](https://ucdp.uu.se) | Armed conflict, government vs. rebel, civilian targeting |
+| [CIRI](http://www.humanrightsdata.com) | Government human rights practices (torture, political imprisonment) |
+| [ILOSTAT](https://ilostat.ilo.org) | Labor law changes, unionization rates, minimum wage by country/year |
 
 **Approach:**
 - Encode policy events as discrete interventions: (country, year, policy type, magnitude)
@@ -184,9 +207,10 @@ src/
 - Regime type and structural state as moderators — same policy, different outcomes in different contexts
 
 **Tasks:**
-- [ ] Build policy event dataset from CPDS + Global Trade Alert + IMF conditionality
+- [ ] Build policy event dataset from CPDS + Global Trade Alert + IMF conditionality + GDELT
 - [ ] Implement synthetic control estimator for policy evaluation
 - [ ] Train heterogeneous treatment effect model: outcome = f(policy, structural_state)
+- [ ] Model policy combinations and sequencing, not just isolated interventions
 - [ ] Answer concrete questions:
   - Does austerity (spending cuts vs tax hikes) differ in instability impact?
   - Do trade tariffs stabilize or destabilize EM currencies?
@@ -218,6 +242,12 @@ src/
 | [CPDS](https://cpds-data.org) | Government partisanship, welfare, labor policy | Free download |
 | [Global Trade Alert](https://globaltradealert.org) | Trade policy actions in near real-time | Free download |
 | [IMF Conditionality DB](https://imf.org) | Policy conditions for IMF loans + outcomes | Free download |
+| [GDELT](https://gdeltproject.org) | Government actions from news (protests, sanctions, military) | Free download |
+| [REIGN](https://oefdatascience.github.io/REIGN.github.io) | Leader characteristics, coups, irregular exits | Free download |
+| [NELDA](https://nelda.co) | Election irregularities by country/year | Free download |
+| [Global Sanctions DB](https://globalsanctionsdatabase.com) | Sanctions imposed/lifted | Free download |
+| [UCDP](https://ucdp.uu.se) | Armed conflict episodes | Free download |
+| [CIRI](http://www.humanrightsdata.com) | Government human rights practices | Free download |
 
 ---
 
@@ -227,6 +257,10 @@ src/
 - **ViEWS** (Uppsala) — subnational conflict early warning, open source
 - **PITF** — US government political instability task force, published methodology
 - **IMF Early Warning System** — currency/banking crisis prediction framework
+- **Blanchard & Leigh (IMF 2013)** — fiscal multipliers and austerity effects
+- **Vreeland (2003)** — IMF structural adjustment and inequality/instability
+- **Persson & Tabellini** — electoral systems and redistribution
+- **Rodrik, *One Economics Many Recipes*** — institutions as moderators of policy outcomes
 
 ---
 
